@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Para Yone Macuacua</title>
+    <style>
+        :root {
+            --primary-color: #ff4d6d;
+            --secondary-color: #ffb3c1;
+            --bg-color: #fff0f3;
+            --text-dark: #590d22;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: env(safe-area-inset-top) 20px env(safe-area-inset-bottom);
+        }
+
+        /* Animação de entrada */
+        header {
+            text-align: center;
+            padding: 40px 0;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 1.5s forwards;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .heart-loader {
+            font-size: 30px;
+            animation: pulse 1.2s infinite;
+            display: inline-block;
+        }
+
+        /* Declaração */
+        .message {
+            max-width: 600px;
+            text-align: center;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.1);
+        }
+
+        /* Grid de Fotos Otimizado para iPhone X */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-gap: 12px;
+            width: 100%;
+            max-width: 400px;
+            margin-bottom: 50px;
+        }
+
+        .photo-item {
+            width: 100%;
+            aspect-ratio: 1/1;
+            background: #ddd;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            border: 3px solid #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        /* A 5ª foto ganha destaque sem cortar o conteúdo */
+.photo-item:nth-child(5) {
+    grid-column: span 2; /* Mantém ela larga no layout */
+    aspect-ratio: auto;  /* Permite que a altura se ajuste à foto real */
+    height: auto;        /* Garante que não haja altura fixa */
+}
+
+.photo-item:nth-child(5) img {
+    object-fit: contain; /* O segredo: 'contain' mostra a foto TODA sem cortar */
+    background: #fff;    /* Opcional: cor de fundo caso a foto seja estreita */
+}
+
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-item:active {
+            transform: scale(0.95);
+        }
+
+        footer {
+            padding: 30px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Keyframes */
+        @keyframes fadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        /* Responsividade para telas menores que iPhone X */
+        @media (max-width: 375px) {
+            h1 { font-size: 1.8rem; }
+            .message { font-size: 0.95rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="heart-loader">❤️</div>
+        <h1>Yone Macuácua</h1>
+        <p>Minha Pessoa Favorita</p>
+    </header>
+
+    <section class="message">
+        <p>
+            Yone, neste Dia de São Valentim, queria apenas te lembrar do quão especial és para mim. 
+            Cada detalhe, cada sorriso e cada momento ao teu lado tornam o meu mundo muito mais colorido. 
+            Este pequeno espaço é apenas uma amostra do lugar imenso que ocupas no meu coração.
+        </p>
+    </section>
+
+    <div class="photo-grid">
+        <div class="photo-item">
+            <img src="f1.jpeg" alt="Yone 1">
+        </div>
+        <div class="photo-item">
+            <img src="f2.jpeg" alt="Yone 2">
+        </div>
+        <div class="photo-item">
+            <img src="f5.jpeg" alt="Yone 3">
+        </div>
+        <div class="photo-item">
+            <img src="f4.jpeg" alt="Yone 4">
+        </div>
+        <div class="photo-item">
+            <img src="f3.jpeg" alt="Yone 5">
+        </div>
+    </div>
+
+    <footer>
+        Com amor, Ivan. 
+        &copy; 2026
+    </footer>
+
+    <script>
+        // Pequena interação: corações flutuantes ao clicar na tela
+        document.body.addEventListener('click', function(e) {
+            const heart = document.createElement('span');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'fixed';
+            heart.style.left = e.clientX + 'px';
+            heart.style.top = e.clientY + 'px';
+            heart.style.fontSize = '20px';
+            heart.style.pointerEvents = 'none';
+            heart.style.animation = 'fadeOutUp 1s forwards';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 1000);
+        });
+
+        // CSS extra para a animação do script
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes fadeOutUp {
+                from { opacity: 1; transform: translateY(0); }
+                to { opacity: 0; transform: translateY(-50px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
